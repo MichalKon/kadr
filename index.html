@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Wybierz film lub serial na wieczór. Zobacz zwiastuny, zdjęcia, oceny z Filmwebu i poznaj kulisy produkcji.">
+<title>Kadr — Moje kino</title>
+<link rel="icon" type="image/svg+xml" href="kadr.svg">
+<link rel="preload" href="h9.webp" as="image">
+<link rel="stylesheet" href="kino.css">
+<script defer src="filmy.js"></script>
+<script defer src="kino.js"></script>
+</head>
+<body>
+<header id="head">
+ <div class="wrap head-inner">
+  <button class="brand" data-action="home" aria-label="Kadr – strona główna"><img src="kadr.svg" alt="" width="34" height="36">Kadr</button>
+  <nav aria-label="Kolekcja">
+   <button data-tab="film" aria-current="page">Filmy</button>
+   <button data-tab="tv">Seriale</button>
+   <button data-tab="saved">Moja lista</button>
+  </nav>
+  <div class="actions">
+   <button class="bare" data-action="search" aria-label="Szukaj w katalogu" title="Szukaj (/)"><span data-icon="search"></span></button>
+   <button class="shuffle glass" data-action="shuffle" aria-label="Wylosuj tytuł" title="Losuj z wybranych tytułów"><span data-icon="shuffle"></span><span>Losuj</span></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="hero" aria-label="Wybór na wieczór">
+  <div id="art"></div>
+  <div class="shade"></div>
+  <div class="wrap hero-inner">
+   <div id="intro" aria-live="polite"></div>
+   <div id="controls" aria-label="Zmień polecany tytuł"></div>
+  </div>
+ </section>
+ <section id="collection" class="wrap" aria-labelledby="heading">
+  <div class="section-top">
+   <div class="title-line"><h2 id="heading">Do obejrzenia</h2><span id="count" aria-live="polite"></span></div>
+   <div class="sorting">
+    <button id="sort" data-action="sort" aria-expanded="false" aria-controls="sortbox"><span data-icon="sort"></span><span id="sortlabel">Sortuj</span><span data-icon="down"></span></button>
+    <div id="sortbox" hidden></div>
+   </div>
+  </div>
+  <div id="status" hidden></div>
+  <div id="filters" aria-label="Filtruj tytuły"></div>
+  <div id="grid"></div>
+  <div id="notes"></div>
+ </section>
+</main>
+<footer class="wrap"><span>Kadr</span><span>Oceny i opinie pochodzą z Filmwebu. Mogą się zmieniać.</span><button data-action="about">O kolekcji</button></footer>
+<dialog id="details" aria-labelledby="film-title"></dialog>
+<dialog id="lightbox" aria-label="Galeria zdjęć"></dialog>
+<dialog id="trailer" aria-label="Zwiastun"></dialog>
+<dialog id="search" aria-label="Szukaj w całej kolekcji">
+ <div class="searchbar"><span data-icon="search"></span><input id="query" type="search" autocomplete="off" placeholder="Tytuł, reżyser lub gatunek" aria-label="Tytuł, reżyser lub gatunek"><button data-action="close" class="bare" aria-label="Zamknij wyszukiwarkę"><span data-icon="x"></span></button></div>
+ <div id="results"></div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+ <button class="glass close" data-action="close" aria-label="Zamknij"><span data-icon="x"></span></button>
+ <h2 id="about-title">O kolekcji</h2>
+ <p>W Kadrze znajdziesz 37 filmów i jeden serial. Wybierz kategorię, a potem użyj przycisku „Losuj”, żeby wylosować seans spośród wyświetlonych tytułów.</p>
+ <p>Ikona zakładki zapisuje tytuł na Twojej liście. Obejrzane pozycje znajdziesz w zakładce „Moja lista”. Oba oznaczenia są przechowywane w tej przeglądarce.</p>
+ <p>Oceny i podsumowania wybranych komentarzy pochodzą z Filmwebu. Liczby są zapisane na stałe. Link przy każdej ocenie prowadzi do aktualnych opinii.</p>
+ <p>„Taśma IMAX” oznacza, że co najmniej część filmu nakręcono na negatywie IMAX 65 mm. „Efekty praktyczne” wyróżniają m.in. makiety, fizyczne dekoracje i pracę kaskaderów. W tych samych filmach mogą występować efekty cyfrowe.</p>
+ <p>Plakaty, kadry i zwiastuny należą do ich właścicieli. Zewnętrzny odtwarzacz łączy się z serwisem wideo po wybraniu zwiastuna.</p>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Włącz JavaScript, aby przeglądać filmy i seriale.</noscript>
+</body></html>
