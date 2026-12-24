@@ -2,6 +2,10 @@
 const $=q=>document.querySelector(q);
 const byId=id=>filmy.find(f=>f.id===Number(id));
 const icons={
+ screen:'<rect x="2" y="3.5" width="20" height="14.5" rx="3"/><path d="M8 21h8M7 10v2m3-5v8m4-6v4m3-3v2"/>',
+ moon:'<path d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z" fill="currentColor"/>',
+ sun:'<circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 1.8v2m0 16.4v2M1.8 12h2m16.4 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/>',
+ external:'<path d="M5 19 19 5M6 5h13v13"/>',
  search:'<circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.5 16.5 5 5"/>',
  shuffle:'<path d="M3 5.5h2.5c5.8 0 7 13 13 13H21m-3.5-3.6L21 18.5 17.5 22M3 18.5h2.5c1.7 0 3.2-1.6 4.1-3.2m4.7-6.7c1.1-1.7 2.4-3.1 4.2-3.1H21M17.5 2 21 5.5 17.5 9"/>',
  sort:'<path d="M8 3v18m-5-5 5 5 5-5M16 21V3m-5 5 5-5 5 5"/>',
@@ -131,6 +135,47 @@ function seenButton(m){
  const state=seen.has(m.id);
  return action('seen',icon('seen',19)+(state?'Obejrzane':'Oznacz jako obejrzane'),'pill glass'+(state?' selected':''),'data-id="'+m.id+'" aria-pressed="'+state+'"')
 }
+const areas=[
+ ['moon','Ciemne sceny','Czerń','Czerń, detale w cieniu i jasne punkty na ciemnym tle.'],
+ ['sun','Jasne sceny','Jasność','Słońce, śnieg, ogień, kolory i jasne refleksy w HDR.'],
+ ['s','Dźwięk','Dźwięk','Bas, przestrzeń, dynamika, muzyka i odgłosy na granicy ciszy.'],
+ ['p','Kulisy','Kulisy','Wyjątkowe pomysły ekipy, sprzęt, dekoracje i efekty na planie.']
+];
+function guidePart(m){
+ const {marks,view,sound,extra,refs}=seanse[m.id];
+ const scales=areas.map(([k,label],i)=>{
+  const n=Number(marks[i]);
+  return '<div class="level a'+i+'" role="img" aria-label="'+label+' – '+n+' z 3"><span>'+label+'</span><span class="symbols">'+icon(k,19).repeat(n)+'<span>'+icon(k,19).repeat(3-n)+'</span></span></div>';
+ }).join('');
+ const legend=areas.map(([,label,,explain])=>'<div><b>'+label+'</b> · '+explain+'</div>').join('');
+ const links=[...new Set([m.source,...refs])].map((u,i)=>{
+  const domain=new URL(u).hostname.replace(/^www\./,'');
+  return link(u,(i+1)+'. '+domain+(/\.pdf([?#]|$)/i.test(u)?' (PDF)':'')+icon('external',14));
+ }).join('');
+ return '<section class="guide"><h3>Na co zwrócić uwagę</h3>'+
+ '<div class="levels">'+scales+'</div>'+
+ '<details class="scale"><summary>'+icon('info',15)+'Jak czytać skalę 1–3?'+icon('down',15)+'</summary><div>Im więcej kolorowych symboli, tym bardziej wyróżnia się dany element. Skala jest orientacyjna i niezależna od oceny filmu na Filmwebie.</div>'+legend+'</details>'+
+ '<div class="cue"><h4>'+icon('v',19)+'Obraz</h4><p>'+view+'</p></div>'+
+ '<div class="cue"><h4>'+icon('s',19)+'Dźwięk</h4><p>'+sound+'</p></div></section>'+
+ '<section><h3 class="facts-heading">'+icon('p',22)+'Kulisy produkcji</h3><p>'+m.fact+'</p><p>'+extra+'</p>'+
+ '<details class="references"><summary>Źródła ciekawostek'+icon('down',16)+'</summary><div>'+links+'</div></details></section>';
+}
+function chooseCinema(index){
+ const top=index===-1;
+ const entries=top?polecaneSeanse:filmy.filter(m=>seanse[m.id].marks[index]==='3').map(m=>[m.id,m.year+' · '+m.genre]);
+ $('#cinema-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.area)===index)));
+ const unit={one:'tytuł',few:'tytuły',many:'tytułów'}[new Intl.PluralRules('pl').select(entries.length)];
+ $('#cinema-info').textContent=top?'Proponowana kolejność oglądania':areas[index][1]+' · 3 z 3 · '+entries.length+' '+unit;
+ $('#cinema-list').innerHTML=entries.map(([id,why],i)=>{
+  const m=byId(id);
+  const number=top?'<span class="place">'+String(i+1).padStart(2,'0')+'</span>':'';
+  return action('film',number+'<img src="p'+id+'.webp" loading="lazy" alt=""><span class="choice">'+m.title+'<small>'+why+'</small></span>'+icon('next',18),'cinema-row','data-id="'+id+'"');
+ }).join('');
+}
+function showCinema(){
+ $('#cinema-tabs').innerHTML=action('area',icon('top',18)+'Top 10','','data-area="-1"')+areas.map(([k,,short],i)=>action('area',icon(k,18)+short,'a'+i,'data-area="'+i+'"')).join('');
+ chooseCinema(-1);display($('#cinema'));
+}
 const albums = {};
 let latest=0;
 async function details(m){
@@ -147,9 +192,10 @@ async function details(m){
  display(d,closeBtn()+'<div class="banner"><img src="'+(featured.includes(m.id)||m.id===32?'h'+m.id+'.webp':album[0])+'" alt=""></div>'+
  '<div class="details-content"><h2 id="film-title">'+m.title+'</h2>'+meta(m)+'<div class="director">'+orig+(m.id===32?'Twórca ':'Reż. ')+m.director+'</div>'+
  '<div class="toolbar">'+trailerBtn(m)+bookmark(m,'glass circle')+seenButton(m)+'</div><p>'+m.desc+'</p>'+
- '<section><h3 class="facts-heading">'+icon('p',22)+'Kulisy produkcji</h3><p>'+m.fact+'</p>'+link(m.source,'Źródło ciekawostki')+'</section>'+
+ guidePart(m)+
  '<section><h3>Galeria</h3><div class="gallery">'+photos+'</div></section>'+
- '<section><h3>Opinie na Filmwebie</h3><div class="review-numbers">'+grades(m.rating,m.votes,'Widzowie')+grades(m.critic,m.critics,'Krytycy')+'</div><p>'+m.review+'</p><p class="muted">Podsumowanie wybranych opinii widzów</p>'+link(m.fw+'/opinie','Czytaj opinie na Filmwebie')+'</section></div>')
+ '<section><h3>Opinie na Filmwebie</h3><div class="review-numbers">'+grades(m.rating,m.votes,'Widzowie')+grades(m.critic,m.critics,'Krytycy')+'</div><p>'+m.review+'</p><p class="muted">Podsumowanie wybranych opinii widzów</p>'+link(m.fw+'/opinie','Czytaj opinie na Filmwebie')+'</section>'+
+ action('close',icon('prev',17)+($('#cinema').open?'Wróć do testu kina':$('#search').open?'Wróć do wyszukiwania':'Wróć do kolekcji'),'pill glass back-bottom')+'</div>')
 }
 function photo(m,index){
  photoFilm=m;currentPhoto=(index+3)%3;
@@ -201,6 +247,8 @@ document.addEventListener('click',e=>{
    if(pool.length){const film=pool[Math.floor(Math.random()*pool.length)];lastDraw=film.id;details(film)}break
   }
   case 'film':details(m);break;
+  case 'cinema':showCinema();break;
+  case 'area':chooseCinema(Number(b.dataset.area));break;
   case 'about':display($('#about'));break;
   case 'close':b.closest('dialog').close();break;
   case 'trailer':trailer(m);break;
