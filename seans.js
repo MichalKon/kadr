@@ -367,6 +367,85 @@ const seanse = {
       "https://britishcinematographer.co.uk/jakob-ihre-fsf-chernobyl/",
       "https://www.the-berliner.com/music-clubs/deconstructing-the-factory-hildur-gudnadottir-and-sam-slater-on-chernobyl-live-kraftwerk/"
     ]
+  },
+  "40": {
+    "marks": "2333",
+    "view": "Przy pierwszym zjeździe windą obserwuj uszy Marka i linie ścian za jego głową. Potem przyjrzyj się białym korytarzom. Nawet przy mocnym oświetleniu widać granice między panelami sufitu.",
+    "sound": "Zamknij na chwilę oczy przy przejściu z windy przez korytarz do biura. Czy po samym odbiciu kroków od ścian rozpoznasz, w którym miejscu znajduje się Mark?",
+    "extra": "Dźwiękowcy dobrali inny pogłos dla windy, korytarza i sali działu MDR. W dużym biurze wybrali krótki, zwarty pogłos. Pomieszczenie wydaje się ogromne, a mimo to odgłosy przy biurkach są niepokojąco bliskie.",
+    "refs": [
+      "https://www.mixonline.com/post-and-broadcast/tension-in-the-track-the-quiet-rich-sound-of-severance"
+    ]
+  },
+  "41": {
+    "marks": "3233",
+    "view": "Podczas nocnego starcia w Hongkongu śledź deszcz na pancerzu Gipsy Danger. Popatrz na kolorowe odbicia neonów w wodzie, a przy błyskach spróbuj dostrzec łączenia ciemnych metalowych płyt.",
+    "sound": "Wybierz jeden krok robota. Najpierw słychać pracę mechanizmu, potem głuche uderzenie i rozbryzg wody. Sprawdź, czy pod mocnym basem wciąż da się usłyszeć deszcz i głosy pilotów.",
+    "extra": "Artyści z Industrial Light & Magic fotografowali i filmowali Hongkong, żeby później cyfrowo odtworzyć ulice i port. Drobne elementy zabudowy pomagają ocenić rozmiary walczących olbrzymów.",
+    "refs": [
+      "https://www.ilm.com/vfx/pacific-rim/"
+    ]
+  },
+  "42": {
+    "marks": "3333",
+    "view": "Zatrzymaj wzrok na moście z pomarańczowych płatków, gdy po raz pierwszy odsłania się panorama Krainy Umarłych. Czy pomiędzy tysiącami okien nadal widać ciemne szczeliny i odległe budynki?",
+    "sound": "Porównaj pojedyncze szarpnięcia strun w kryjówce Miguela z występem przed publicznością. Posłuchaj, jak zmienia się odległość głosu od słuchacza, kiedy do gitary dołącza cały zespół.",
+    "extra": "Animatorzy dopracowywali kontakt palców Miguela ze strunami. Podczas zbliżeń obserwuj obie dłonie. Jedna układa się na gryfie, a druga w tym samym czasie wyznacza rytm.",
+    "refs": [
+      "https://www.cgw.com/Press-Center/Web-Exclusives/2018/Miguels-Music-in-Coco.aspx"
+    ]
+  },
+  "43": {
+    "marks": "2333",
+    "view": "Na starcie wyścigu patrz na odbicia trybun w czerwonym lakierze Zygzaka. Wieczorem w Chłodnicy Górskiej śledź, jak po włączeniu neonów kolorowe pasy przesuwają się po chromowanych zderzakach.",
+    "sound": "Gdy stawka mija kamerę, spróbuj wyłowić jeden silnik z całego peletonu. Później porównaj równy ryk Zygzaka z odgłosami wysłużonego silnika Złomka.",
+    "extra": "Pixar wykorzystał śledzenie promieni światła do obliczania odbić w lakierze. W wybranych zbliżeniach chromowanych elementów twórcy obliczali nawet odbicie jednego odbicia w drugim.",
+    "refs": [
+      "https://research.pixar.com/docs/2007.SiggraphCourses.JC.pdf#page=46"
+    ]
+  },
+  "44": {
+    "marks": "3332",
+    "view": "Na ulicach Tokio obserwuj zmieniające się kolory na karoserii Zygzaka. Sprawdź, czy widać krawędzie jaskrawych reklam i szczegóły czarnego asfaltu tuż obok nich.",
+    "sound": "Na starcie Grand Prix porównaj wysoki ton silnika Francesca z niższym brzmieniem Zygzaka. Przez kilka zakrętów spróbuj śledzić ich pozycje wyłącznie po dźwięku.",
+    "extra": "Twórcy wyodrębnili trzy główne źródła światła w nocnym wyścigu. Trasę oświetlają lampy toru, szyldy na budynkach i reflektory samych zawodników. Zobacz, jak ruch tych ostatnich zmienia odbicia na asfalcie.",
+    "refs": [
+      "https://history.siggraph.org/wp-content/uploads/2022/06/2011-Labs-Kopelman_Tokyo-Race-Lighting.pdf#page=1"
+    ]
+  },
+  "45": {
+    "marks": "2332",
+    "view": "Porównaj sterylnie jasną halę treningową z nocnym wyścigiem w błocie. Przyjrzyj się snopom światła w pyle i temu, jak mokra karoseria odbija reflektory.",
+    "sound": "W scenie kraksy wyłap chwilę, w której ryk silników ustępuje pojedynczym odgłosom uderzeń i tarcia. Potem posłuchaj, jak inne brzmienie mają opony na piasku i na asfalcie.",
+    "extra": "Przed pracą nad sekwencją na błotnistym torze animatorzy wybrali się na prawdziwe nocne zawody na ziemnej nawierzchni. Tor na Florydzie zaprojektowali z kolei tak, żeby jego nowoczesna architektura pasowała do nowego pokolenia zawodników.",
+    "refs": []
+  },
+  "46": {
+    "marks": "3333",
+    "view": "Spójrz na krawędzie metalowego pancerza Roz po przebudzeniu na wyspie. Wróć do tego szczegółu jesienią, kiedy w tle pojawią się złote liście. Ile kolorów lasu odnajdziesz na jej obudowie?",
+    "sound": "Na początku spróbuj umiejscowić ptaki i szelest liści między kolumnami. Podczas nauki latania posłuchaj, jak trzepot skrzydeł stopniowo łączy się z muzyką.",
+    "extra": "Wygląd Roz zmienia się razem z jej relacją z wyspą. Z czasem artyści malują na pancerzu świetlne refleksy pociągnięciami pędzla i upraszczają cienie. Robotka coraz bardziej przypomina część ręcznie malowanego krajobrazu.",
+    "refs": [
+      "https://vfxvoice.com/programming-the-illusion-of-life-into-the-wild-robot/"
+    ]
+  },
+  "47": {
+    "marks": "2332",
+    "view": "Porównaj obraz z kamery nisko nad bolidem z szerokim ujęciem tego samego zakrętu. W nocnych wyścigach śledź iskry spod podłogi i światło odbite w wizjerach kasków.",
+    "sound": "Przy zmianie opon posłuchaj krótkich serii kluczy pneumatycznych, komend radiowych i przyspieszającego bolidu. Czy potrafisz usłyszeć moment, w którym mechanicy kończą pracę?",
+    "extra": "W trakcie jednego weekendu wyścigowego ekipa ósmego sezonu korzystała nawet z 20 mikrofonów bezprzewodowych. Do tego dochodziły mikrofony przy kamerach i na tyczkach, które zbierały spontaniczne rozmowy w padoku.",
+    "refs": [
+      "https://www.formula1.com/en/latest/article/netflix-confirm-formula-1-drive-to-survive-returning-for-season-9.dNByELAp2FCp1kSulHrVd.dNByELAp2FCp1kSulHrVd"
+    ]
+  },
+  "48": {
+    "marks": "2333",
+    "view": "Zacznij od nocnego wyścigu na torze Daytona. Obserwuj światła na karoseriach samochodów GT. Później w ujęciach z bolidu spróbuj śledzić drgania kasku na tle szybko mijanych barierek.",
+    "sound": "Zapamiętaj niski pomruk samochodów GT z pierwszych minut. Gdy akcja przeniesie się do Formuły 1, porównaj go z wyższym tonem silników bolidów i krótkimi przerwami przy zmianie biegów.",
+    "extra": "Dźwiękowcy ze Skywalker Sound zdobyli wiele godzin nagrań z bolidu George’a Russella z zespołu Mercedes. W filmie rykowi silnika towarzyszą także odgłosy opon przeskakujących po krawężnikach i podmuchy powietrza za poprzedzającym autem.",
+    "refs": [
+      "https://www.skysound.com/news/precision-power-and-personality-skywalker-sound-helps-bring-formula-1-to-the-big-screen/"
+    ]
   }
 };
 const polecaneSeanse = [

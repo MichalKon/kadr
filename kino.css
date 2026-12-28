@@ -379,3 +379,20 @@ details[open] summary svg:last-child{transform:rotate(180deg)}
  .cinema-intro{padding-inline:12px}
 }
 
+
+/* Dłuższy tytuł serii i metadane na wąskich ekranach */
+#intro .meta{flex-wrap:wrap}
+#art.hero-47 img{object-position:58% 45%}
+#art.hero-40 img{object-position:62% 35%}
+@media(min-width:741px){
+ .hero-47~.hero-inner #intro h1.long{font-size:clamp(2.4rem,4.2vw,5.2rem)}
+}
+@media(max-width:740px){
+ .hero-47~.hero-inner #intro h1.long{font-size:clamp(1.86rem,7.8vw,3rem)}
+ .hero-47~.hero-inner #intro .meta{gap:7px;font-size:.81rem}
+ .hero-47~.hero-inner #intro .score small{display:none}
+}
+@media(max-width:370px){
+ #intro .meta{gap:6px;font-size:.8rem}
+ .hero-47~.hero-inner #intro .meta{font-size:.77rem;gap:6px}
+}

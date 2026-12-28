@@ -2,6 +2,7 @@
 const $=q=>document.querySelector(q);
 const byId=id=>filmy.find(f=>f.id===Number(id));
 const icons={
+ animation:'<path d="M10 3c1.4 6.4 2.6 7.6 9 9-6.4 1.4-7.6 2.6-9 9-1.4-6.4-2.6-7.6-9-9 6.4-1.4 7.6-2.6 9-9ZM19 2v5m-2.5-2.5h5m-2 12V21m-2-2.25h4"/>',
  screen:'<rect x="2" y="3.5" width="20" height="14.5" rx="3"/><path d="M8 21h8M7 10v2m3-5v8m4-6v4m3-3v2"/>',
  moon:'<path d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z" fill="currentColor"/>',
  sun:'<circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 1.8v2m0 16.4v2M1.8 12h2m16.4 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/>',
@@ -31,21 +32,23 @@ function icon(k,w=20,fill=false){
 }
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon,({search:24,down:15,sort:17,shuffle:18})[x.dataset.icon]||21));
 const artTitle='<h1 class="dune" aria-label="Diuna: Część druga"><svg viewBox="0 0 463 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.3"><path d="M2 2.5h32a34.5 34.5 0 0 1 0 69H2M113 2v70M158 2v36a33.5 33.5 0 0 0 67 0V2M266 72V36a33.5 33.5 0 0 1 67 0v36M379 72l40-68 41 68"/></svg><span>Część druga</span></h1>';
-const categories={all:'Wszystkie',s:'Dźwięk',v:'Obraz',f:'Fabuła',p:'Efekty praktyczne',i:'Taśma IMAX',top:'Ocena 7,5+'};
+const categories={all:'Wszystkie',s:'Dźwięk',v:'Obraz',f:'Fabuła',p:'Efekty praktyczne',i:'Taśma IMAX',animation:'Animacje',top:'Ocena 7,5+'};
 const sorts=['Kolejność listy','Najwyżej oceniane','Od najnowszych','Od najstarszych','Tytuł A–Z','Najkrótsze'];
 const featured=[9,1,6,5,13];
 const isSeries=m=>m.type==='tv';
 const series=filmy.filter(isSeries).map(m=>m.id).reverse();
 const heroList=()=>tab==='tv'?series:featured;
 const key='kadr.kino.v1';
-let saved=new Set(),seen=new Set(),persist=true;
-try{const d=JSON.parse(localStorage.getItem(key)||'{}');saved=new Set(d.saved);seen=new Set(d.seen)}catch{persist=false}
+// Only a link to a named collection can add bookmarks on this device.
+const collections=new Map([['#moja-lista/grudzien-2026',[40,41,42,43,44,45,46,47,48]]]);
+let saved=new Set(),seen=new Set(),imported=new Set(),persist=true;
+try{const d=JSON.parse(localStorage.getItem(key)||'{}');saved=new Set(d.saved);seen=new Set(d.seen);imported=new Set(d.imported)}catch{persist=false}
 let tab='film',statusView='saved',cat='all',sort=0,slide=0,lastDraw=0,currentPhoto=0,photoFilm,toastTimer;
 const fmt=n=>n.toLocaleString('pl-PL');
 const number=s=>Number(s.replace(',','.'));
 const lengthMin=f=>isSeries(f)?(f.duration.includes('odcink')?Number.parseInt(f.duration)*64:9999):(Number(f.duration.match(/(\d+) godz/)?.[1]||0)*60+Number(f.duration.match(/(\d+) min/)?.[1]||0));
 function updateStorage(){
- try{localStorage.setItem(key,JSON.stringify({saved:[...saved],seen:[...seen]}))}catch{persist=false}
+ try{localStorage.setItem(key,JSON.stringify({saved:[...saved],seen:[...seen],imported:[...imported]}))}catch{persist=false}
 }
 function showToast(t){
  const el=$('#toast');el.textContent=persist?t:'Zmiana tylko na czas tej sesji. Pamięć przeglądarki jest wyłączona.';
@@ -89,7 +92,7 @@ function listBase(){
  if(tab==='saved')return filmy.filter(m=>(statusView==='saved'?saved:seen).has(m.id));
  return filmy.filter(m=>(tab==='tv')===isSeries(m)&&!seen.has(m.id))
 }
-const matches=(m,k)=>k==='all'||(k==='top'?number(m.rating)>=7.5:m.tags.includes(k));
+const matches=(m,k)=>k==='all'||(k==='top'?number(m.rating)>=7.5:k==='animation'?m.genre==='Animacja':m.tags.includes(k));
 function movies(){
  const list=listBase().filter(m=>matches(m,cat));
  const cmp=[(a,b)=>a.id-b.id,(a,b)=>number(b.rating)-number(a.rating),(a,b)=>parseInt(b.year)-parseInt(a.year),(a,b)=>parseInt(a.year)-parseInt(b.year),(a,b)=>a.title.localeCompare(b.title,'pl'),(a,b)=>lengthMin(a)-lengthMin(b)][sort];
@@ -124,7 +127,24 @@ function drawGrid(){
  $('#notes').textContent=isSaved?'Zapisane i obejrzane tytuły są przechowywane w tej przeglądarce.':'';
  $('[data-action="shuffle"]').disabled=!list.length;
 }
+function openCollection(){
+ const ids=collections.get(location.hash);
+ if(!ids)return false;
+ const first=!imported.has(location.hash);
+ let count=0;
+ if(first){
+  for(const id of ids){
+   if(byId(id)&&!saved.has(id)&&!seen.has(id)){saved.add(id);count++}
+  }
+  imported.add(location.hash);
+  updateStorage();
+ }
+ changeTab('saved');
+ if(count)showToast('Dodano do mojej listy · '+count);
+ return true;
+}
 function changeTab(next){
+ if(next!=='saved'&&collections.has(location.hash))history.replaceState(null,'',location.pathname+location.search);
  tab=next;slide=0;cat='all';sort=0;statusView='saved';
  document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  drawHero();drawGrid();$('#filters').scrollLeft=0;window.scrollTo(0,0);
@@ -193,7 +213,7 @@ async function details(m){
  const photos=[0,1,2].map(n=>action('photo','<img src="'+album[n]+'" alt="Kadr '+(n+1)+' · '+m.title+'">','','data-id="'+m.id+'" data-photo="'+n+'"')).join('');
  const grades=(v,n,who)=>'<div class="score">'+icon('star',20)+v+'<small>/ 10</small><small>'+who+' · '+fmt(n)+'</small></div>';
  display(d,closeBtn()+'<div class="banner"><img src="'+(featured.includes(m.id)||isSeries(m)?'h'+m.id+'.webp':album[0])+'" alt=""></div>'+
- '<div class="details-content"><h2 id="film-title">'+m.title+'</h2>'+meta(m)+'<div class="director">'+orig+(isSeries(m)?'Twórca ':'Reż. ')+m.director+'</div>'+
+ '<div class="details-content"><h2 id="film-title">'+m.title+'</h2>'+meta(m)+'<div class="director">'+orig+(m.credit?m.credit+' ':(isSeries(m)?'Twórca ':'Reż. '))+m.director+'</div>'+
  '<div class="toolbar">'+trailerBtn(m)+bookmark(m,'glass circle')+seenButton(m)+'</div><p>'+m.desc+'</p>'+
  guidePart(m)+
  '<section><h3>Galeria</h3><div class="gallery">'+photos+'</div></section>'+
@@ -217,7 +237,7 @@ function trailer(m){
 const norm=v=>v.toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function find(text){
  const words=norm(text).split(' ');
- return filmy.filter(m=>{const title=norm([m.title,m.original,m.genre,m.director,m.year,m.id===31?'The Adventures of Cliff Booth':''].join(' '));return words.every(w=>title.includes(w))})
+ return filmy.filter(m=>{const title=norm([m.title,m.original,m.genre,m.director,m.year,m.aliases||'',m.id===31?'The Adventures of Cliff Booth':''].join(' '));return words.every(w=>title.includes(w))})
 }
 function results(){
  const list=find($('#query').value);
@@ -297,4 +317,6 @@ document.addEventListener('keydown',e=>{
 touchSwipe($('#hero'),n=>{if(tab!=='saved')step(n)});
 touchSwipe($('#lightbox'),n=>photo(photoFilm,currentPhoto+n));
 const header=()=>$('#head').classList.toggle('solid',scrollY>34);
-addEventListener('scroll',header,{passive:true});header();drawHero();drawGrid();
+addEventListener('scroll',header,{passive:true});header();
+addEventListener('hashchange',openCollection);
+if(!openCollection()){drawHero();drawGrid()}
