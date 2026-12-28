@@ -776,6 +776,7 @@ const filmy = [
   },
   {
     "id": 32,
+    "type": "tv",
     "title": "Rodzina Soprano",
     "original": "The Sopranos",
     "year": "1999–2007",
@@ -948,5 +949,32 @@ const filmy = [
     "desc": "Osiem lat po zniknięciu Batmana w Gotham pojawia się Bane. Bruce Wayne wraca do miasta, które uznało go za przestępcę.",
     "fact": "Do otwierającej film akcji w powietrzu zaangażowano specjalistów od podwieszania ludzi i konstrukcji pod śmigłowcami. Część sekwencji z kadłubem samolotu nakręcono nad Szkocją.",
     "review": "Widzowie chwalą widowiskowy finał trylogii i powrót Bale’a. W porównaniach z poprzednią częścią niektórym brakuje przeciwnika na miarę Jokera."
+  },
+  {
+    "id": 39,
+    "type": "tv",
+    "title": "Czarnobyl",
+    "original": "Chernobyl",
+    "year": "2019",
+    "duration": "5 odcinków",
+    "director": "Craig Mazin",
+    "rating": "8,8",
+    "votes": 276472,
+    "critic": "8,6",
+    "critics": 72,
+    "fw": "https://www.filmweb.pl/serial/Czarnobyl-2019-799827",
+    "tr": [
+      "https://www.filmweb.pl/video/Zwiastun/Czarnobyl%2BZwiastun%2Bnr%2B2%2Bpolski-50103",
+      "Zwiastun PL",
+      "Filmweb"
+    ],
+    "video": "https://fwcdn.pl/video/f/27/799827/czarnobyl___trailer.vp9.1080p.webm",
+    "videoHEVC": "https://fwcdn.pl/video/f/27/799827/czarnobyl___trailer.h265.1080p.mp4",
+    "source": "https://www.soundonsound.com/people/hildur-gudnadottir-sam-slater",
+    "genre": "Dramat",
+    "tags": "svf",
+    "desc": "Po wybuchu reaktora w Czarnobylu strażacy ruszają do pożaru. Fizyk Walerij Legasow próbuje przekonać władze, że najgroźniejsze jest to, czego nie widać.",
+    "fact": "Kompozytorka Hildur Guðnadóttir nagrywała dźwięki w wyłączonej z użytku elektrowni jądrowej Ignalina na Litwie. Jednym z jej instrumentów stały się ogromne drzwi. W długim nagraniu ich pracy odnalazła krótkie, niemal melodyjne frazy.",
+    "review": "Widzowie chwalą dobór aktorów, kostiumy i scenografię. Wielu opisuje, jak muzyka i powolne odkrywanie skali katastrofy budują napięcie nawet wtedy, gdy zna się przebieg wydarzeń."
   }
 ];

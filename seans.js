@@ -357,6 +357,16 @@ const seanse = {
     "refs": [
       "https://static.bafta.org/files/dark-knight-rises-the-1608.pdf#page=2"
     ]
+  },
+  "39": {
+    "marks": "3233",
+    "view": "W pierwszym odcinku porównaj pomarańczową łunę nad blokami Prypeci z zielonkawym światłem w sterowni. Wśród dymu wypatruj twarzy strażaków. Czy widzisz jednocześnie kontury hełmów i fakturę ciemnych mundurów?",
+    "sound": "W drugim odcinku, kiedy trzej mężczyźni wchodzą do zalanych korytarzy, posłuchaj plusku wody, oddechów i coraz gęstszego trzasku dozymetru. Spróbuj określić, w którym momencie szum instalacji zaczyna brzmieć jak muzyka.",
+    "extra": "Operator Jakob Ihre znalazł sposób na pokazanie niewidzialnego zagrożenia. Rankiem po wybuchu słońce wschodzi za reaktorem. Kilka godzin później, gdy Legasow budzi się w Moskwie, w jego pokoju narasta podobne światło. Ekipa sterowała jego natężeniem za pomocą elektronicznych przesłon na lampach.",
+    "refs": [
+      "https://britishcinematographer.co.uk/jakob-ihre-fsf-chernobyl/",
+      "https://www.the-berliner.com/music-clubs/deconstructing-the-factory-hildur-gudnadottir-and-sam-slater-on-chernobyl-live-kraftwerk/"
+    ]
   }
 };
 const polecaneSeanse = [

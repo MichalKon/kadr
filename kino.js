@@ -34,13 +34,16 @@ const artTitle='<h1 class="dune" aria-label="Diuna: Część druga"><svg viewBox
 const categories={all:'Wszystkie',s:'Dźwięk',v:'Obraz',f:'Fabuła',p:'Efekty praktyczne',i:'Taśma IMAX',top:'Ocena 7,5+'};
 const sorts=['Kolejność listy','Najwyżej oceniane','Od najnowszych','Od najstarszych','Tytuł A–Z','Najkrótsze'];
 const featured=[9,1,6,5,13];
+const isSeries=m=>m.type==='tv';
+const series=filmy.filter(isSeries).map(m=>m.id).reverse();
+const heroList=()=>tab==='tv'?series:featured;
 const key='kadr.kino.v1';
 let saved=new Set(),seen=new Set(),persist=true;
 try{const d=JSON.parse(localStorage.getItem(key)||'{}');saved=new Set(d.saved);seen=new Set(d.seen)}catch{persist=false}
 let tab='film',statusView='saved',cat='all',sort=0,slide=0,lastDraw=0,currentPhoto=0,photoFilm,toastTimer;
 const fmt=n=>n.toLocaleString('pl-PL');
 const number=s=>Number(s.replace(',','.'));
-const lengthMin=f=>f.id===32?9999:(Number(f.duration.match(/(\d+) godz/)?.[1]||0)*60+Number(f.duration.match(/(\d+) min/)?.[1]||0));
+const lengthMin=f=>isSeries(f)?(f.duration.includes('odcink')?Number.parseInt(f.duration)*64:9999):(Number(f.duration.match(/(\d+) godz/)?.[1]||0)*60+Number(f.duration.match(/(\d+) min/)?.[1]||0));
 function updateStorage(){
  try{localStorage.setItem(key,JSON.stringify({saved:[...saved],seen:[...seen]}))}catch{persist=false}
 }
@@ -64,27 +67,27 @@ function trailerBtn(m){
  return action('trailer',icon('play',18)+label,'pill primary','data-id="'+m.id+'"');
 }
 function drawHero(){
- const tv=tab==='tv',hide=tab==='saved';
+ const hide=tab==='saved';
  document.body.classList.toggle('no-hero',hide);
  $('#hero').hidden=hide;if(hide)return;
- const m=byId(tv?32:featured[slide]);
+ const titles=heroList(),m=byId(titles[slide]);
  const art=$('#art');
  art.className='hero-'+m.id;
  art.innerHTML='<img fetchpriority="high" src="h'+m.id+'.webp" alt="">';
  const heading=m.id===9?artTitle:'<h1 class="'+(m.title.length>12?'long':'')+'">'+m.title+'</h1>';
  $('#intro').innerHTML='<div>'+heading+meta(m)+'<p>'+m.desc+'</p><div class="toolbar">'+trailerBtn(m)+action('film',icon('info',20)+'Szczegóły','pill glass','data-id="'+m.id+'"')+bookmark(m,'glass circle')+'</div></div>';
- $('#controls').innerHTML=tv?'':'<div class="dots">'+featured.map((id,i)=>action('slide','','','data-pos="'+i+'" aria-label="'+byId(id).title+'" '+(i===slide?'aria-current="true"':''))).join('')+'</div>'+
- action('prev',icon('prev',19),'glass circle','aria-label="Poprzedni film"')+action('next',icon('next',19),'glass circle','aria-label="Następny film"');
+ $('#controls').innerHTML=titles.length<2?'':'<div class="dots">'+titles.map((id,i)=>action('slide','','','data-pos="'+i+'" aria-label="'+byId(id).title+'" '+(i===slide?'aria-current="true"':''))).join('')+'</div>'+
+ action('prev',icon('prev',19),'glass circle','aria-label="Poprzedni tytuł"')+action('next',icon('next',19),'glass circle','aria-label="Następny tytuł"');
 }
 function step(n){
- slide=(slide+n+featured.length)%featured.length;
+ const size=heroList().length;slide=(slide+n+size)%size;
  const old=document.activeElement,focus=$('#controls').contains(old);
  drawHero();
  if(focus)$('#controls '+(old.dataset.action==='slide'?'[aria-current]':'[data-action="'+old.dataset.action+'"]'))?.focus({preventScroll:true});
 }
 function listBase(){
  if(tab==='saved')return filmy.filter(m=>(statusView==='saved'?saved:seen).has(m.id));
- return filmy.filter(m=>(tab==='tv')===(m.id===32)&&!seen.has(m.id))
+ return filmy.filter(m=>(tab==='tv')===isSeries(m)&&!seen.has(m.id))
 }
 const matches=(m,k)=>k==='all'||(k==='top'?number(m.rating)>=7.5:m.tags.includes(k));
 function movies(){
@@ -189,8 +192,8 @@ async function details(m){
  const d=$('#details'),orig=m.original!==m.title?m.original+' · ':'';
  const photos=[0,1,2].map(n=>action('photo','<img src="'+album[n]+'" alt="Kadr '+(n+1)+' · '+m.title+'">','','data-id="'+m.id+'" data-photo="'+n+'"')).join('');
  const grades=(v,n,who)=>'<div class="score">'+icon('star',20)+v+'<small>/ 10</small><small>'+who+' · '+fmt(n)+'</small></div>';
- display(d,closeBtn()+'<div class="banner"><img src="'+(featured.includes(m.id)||m.id===32?'h'+m.id+'.webp':album[0])+'" alt=""></div>'+
- '<div class="details-content"><h2 id="film-title">'+m.title+'</h2>'+meta(m)+'<div class="director">'+orig+(m.id===32?'Twórca ':'Reż. ')+m.director+'</div>'+
+ display(d,closeBtn()+'<div class="banner"><img src="'+(featured.includes(m.id)||isSeries(m)?'h'+m.id+'.webp':album[0])+'" alt=""></div>'+
+ '<div class="details-content"><h2 id="film-title">'+m.title+'</h2>'+meta(m)+'<div class="director">'+orig+(isSeries(m)?'Twórca ':'Reż. ')+m.director+'</div>'+
  '<div class="toolbar">'+trailerBtn(m)+bookmark(m,'glass circle')+seenButton(m)+'</div><p>'+m.desc+'</p>'+
  guidePart(m)+
  '<section><h3>Galeria</h3><div class="gallery">'+photos+'</div></section>'+
@@ -205,7 +208,8 @@ function trailer(m){
  const [url,label,provider]=m.tr,yt=url.match(/watch\?v=([\w-]{11})/);
  const external=link(url,'Otwórz w '+(yt?'YouTube':provider));
  const fallback='<img src="'+(albums[m.id]?.[0]||'p'+m.id+'.webp')+'" alt="">'+link(url,icon('play',18)+'Obejrzyj w '+provider,'primary pill');
- const player=yt?'<iframe title="Zwiastun – '+m.title+'" src="https://www.youtube-nocookie.com/embed/'+yt[1]+'?autoplay=1&amp;rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=pl&amp;hl=pl" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':m.video?'<video controls autoplay playsinline poster="'+(albums[m.id]?.[0]||'p'+m.id+'.webp')+'" src="'+m.video+'"></video>':fallback;
+ const video=m.videoHEVC&&!document.createElement('video').canPlayType('video/webm; codecs="vp9"')?m.videoHEVC:m.video;
+ const player=yt?'<iframe title="Zwiastun – '+m.title+'" src="https://www.youtube-nocookie.com/embed/'+yt[1]+'?autoplay=1&amp;rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=pl&amp;hl=pl" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':video?'<video controls autoplay playsinline poster="'+(albums[m.id]?.[0]||'p'+m.id+'.webp')+'" src="'+video+'"></video>':fallback;
  const text=label==='Oryginał'?'Oryginalny zwiastun. Nie potwierdzono polskiej wersji.':label==='Zwiastun DVD'?'Wydanie DVD. Język zwiastuna niepotwierdzony.':label+' · '+provider;
  display($('#trailer'),'<div class="trailer-head"><strong>'+m.title+'</strong>'+action('close',icon('x'),'bare','aria-label="Zamknij zwiastun" autofocus')+'</div><div class="screen">'+player+'</div><div class="trailer-links"><span>'+text+'</span>'+external+'</div>');
  $('#trailer video')?.addEventListener('error',()=>{if($('#trailer .screen'))$('#trailer .screen').innerHTML=fallback},{once:true});
@@ -217,7 +221,7 @@ function find(text){
 }
 function results(){
  const list=find($('#query').value);
- $('#results').innerHTML=list.length?list.map(m=>action('film','<img loading="lazy" src="p'+m.id+'.webp" alt=""><span>'+m.title+'<small>'+m.year+' · '+(m.id===32?'Serial':'Film')+' · '+m.director+'</small></span>','','data-id="'+m.id+'"')).join(''):'<p>Brak wyników. Spróbuj innego tytułu lub nazwiska.</p>';
+ $('#results').innerHTML=list.length?list.map(m=>action('film','<img loading="lazy" src="p'+m.id+'.webp" alt=""><span>'+m.title+'<small>'+m.year+' · '+(isSeries(m)?'Serial':'Film')+' · '+m.director+'</small></span>','','data-id="'+m.id+'"')).join(''):'<p>Brak wyników. Spróbuj innego tytułu lub nazwiska.</p>';
  $('#results').scrollTop=0;
 }
 function sortbox(show){
@@ -288,9 +292,9 @@ document.addEventListener('keydown',e=>{
  if($('dialog[open]'))return;
  if(e.key==='Escape')sortbox(false);
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('[data-action="search"]').click()}
- if(dx&&tab==='film'&&scrollY<100&&!e.target.closest('#filters'))step(dx);
+ if(dx&&tab!=='saved'&&scrollY<100&&!e.target.closest('#filters'))step(dx);
 });
-touchSwipe($('#hero'),n=>{if(tab==='film')step(n)});
+touchSwipe($('#hero'),n=>{if(tab!=='saved')step(n)});
 touchSwipe($('#lightbox'),n=>photo(photoFilm,currentPhoto+n));
 const header=()=>$('#head').classList.toggle('solid',scrollY>34);
 addEventListener('scroll',header,{passive:true});header();drawHero();drawGrid();
