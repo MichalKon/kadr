@@ -1211,5 +1211,34 @@ const filmy = [
     ],
     "video": "https://fwcdn.pl/video/f/211/10039711/F1___Oficjalny_zwiastun__3_PL.vp9.1080p.webm",
     "videoHEVC": "https://fwcdn.pl/video/f/211/10039711/F1___Oficjalny_zwiastun__3_PL.h265.1080p.mp4"
+  },
+  {
+    "id": 49,
+    "title": "Aquaman",
+    "original": "Aquaman",
+    "year": "2018",
+    "duration": "2 godz. 23 min",
+    "director": "James Wan",
+    "aliases": "Aqua Man Jason Momoa Mera Atlantyda DC HDR 1000 nitów Wybierz.tv",
+    "genre": "Akcja",
+    "tags": "svp",
+    "desc": "Arthur Curry wychował się w latarni morskiej, a po matce odziedziczył prawo do tronu Atlantydy. Gdy jego przyrodni brat szykuje wojnę z ludźmi, Arthur i Mera ruszają na poszukiwanie zaginionego trójzębu.",
+    "noteSource": "https://www.youtube.com/watch?v=P0cLNjPljFo&t=588s",
+    "note": "Reżyser Wybierz.tv poleca „Aquamana” za krótkie „strzały” HDR sięgające 1000 nitów.",
+    "fact": "Żeby Jason Momoa i Amber Heard mogli „pływać” podczas rozmów, ekipa Jamesa Wana podwieszała ich w uprzężach na tle niebieskiego ekranu. Włosy peruk przyklejano płasko do głowy. Dopiero animatorzy dodawali pasma falujące w wodzie.",
+    "review": "Widzowie chwalą rozmach podwodnego świata i charyzmę Jasona Momoy. Jednych bawi komiksowa przesada, innym przeszkadza przewidywalna fabuła.",
+    "source": "https://www.thewrap.com/aquaman-director-james-wan-underwater-world-rigs-wigs-visual-effects/",
+    "rating": "6,5",
+    "votes": 117271,
+    "critic": "5,8",
+    "critics": 53,
+    "fw": "https://www.filmweb.pl/film/Aquaman-2018-549085",
+    "tr": [
+      "https://www.filmweb.pl/video/Zwiastun/Aquaman+Zwiastun+nr+3+polski-48493",
+      "Zwiastun PL",
+      "Filmweb"
+    ],
+    "video": "https://fwcdn.pl/video/f/85/549085/aquaman___oficjalny_zwiastun__w_kinach_od_19_grudnia.vp9.1080p.webm",
+    "videoHEVC": "https://fwcdn.pl/video/f/85/549085/aquaman___oficjalny_zwiastun__w_kinach_od_19_grudnia.h265.1080p.mp4"
   }
 ];

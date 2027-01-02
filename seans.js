@@ -446,6 +446,17 @@ const seanse = {
     "refs": [
       "https://www.skysound.com/news/precision-power-and-personality-skywalker-sound-helps-bring-formula-1-to-the-big-screen/"
     ]
+  },
+  "49": {
+    "marks": "3333",
+    "view": "Podczas burzy na morzu wypatruj czerwonej flary. Kiedy Arthur i Mera nurkują, zobacz, czy wokół jasnego płomienia wciąż widać sylwetki stworzeń w ciemnej wodzie. Jasność błysków zależy od wersji filmu i telewizora.",
+    "sound": "W łodzi podwodnej posłuchaj, jak metaliczny trzask po uderzeniu przechodzi w niski pomruk kadłuba. Potem porównaj brzmienie głosu Arthura na lądzie i pod wodą.",
+    "extra": "W pierwszych próbach podwodne dialogi brzmiały tak, jakby rzeczywiście docierały do uszu przez wodę. Efekt był zbyt mocny i trudno było zrozumieć słowa. Dźwiękowcy stopniowo go osłabiali, aż głosy odzyskały wyrazistość.",
+    "refs": [
+      "https://comicbook.com/dc/news/aquaman-underwater-talking-james-wan/",
+      "https://www.avmagazine.it/articoli/4K/1310/aquaman-uhd-4k-hdr_index.html",
+      "https://www.hdnumerique.com/dossiers/734-test-4k-ultra-hd-blu-ray-aquaman.html"
+    ]
   }
 };
 const polecaneSeanse = [

@@ -178,7 +178,7 @@ function guidePart(m){
  return '<section class="guide"><h3>Na co zwrócić uwagę</h3>'+
  '<div class="levels">'+scales+'</div>'+
  '<details class="scale"><summary>'+icon('info',15)+'Jak czytać skalę 1–3?'+icon('down',15)+'</summary><div>Im więcej kolorowych symboli, tym bardziej wyróżnia się dany element. Skala jest orientacyjna i niezależna od oceny filmu na Filmwebie.</div>'+legend+'</details>'+
- '<div class="cue"><h4>'+icon('v',19)+'Obraz</h4><p>'+view+'</p></div>'+
+ '<div class="cue"><h4>'+icon('v',19)+'Obraz</h4>'+(m.note?'<p><strong>Moja notatka</strong> · '+m.note+'</p>'+(m.noteSource?link(m.noteSource,'Test Wybierz.tv od 9:48'+icon('external',14)):''):'')+'<p>'+view+'</p></div>'+
  '<div class="cue"><h4>'+icon('s',19)+'Dźwięk</h4><p>'+sound+'</p></div></section>'+
  '<section><h3 class="facts-heading">'+icon('p',22)+'Kulisy produkcji</h3><p>'+m.fact+'</p><p>'+extra+'</p>'+
  '<details class="references"><summary>Źródła ciekawostek'+icon('down',16)+'</summary><div>'+links+'</div></details></section>';
@@ -318,5 +318,13 @@ touchSwipe($('#hero'),n=>{if(tab!=='saved')step(n)});
 touchSwipe($('#lightbox'),n=>photo(photoFilm,currentPhoto+n));
 const header=()=>$('#head').classList.toggle('solid',scrollY>34);
 addEventListener('scroll',header,{passive:true});header();
-addEventListener('hashchange',openCollection);
-if(!openCollection()){drawHero();drawGrid()}
+function openFilmLink(){
+ const id=location.hash.match(/^#film\/(\d+)$/)?.[1];
+ const m=id&&byId(id);
+ if(m)details(m);
+}
+$('#details').addEventListener('close',()=>{
+ if(location.hash.startsWith('#film/'))history.replaceState(null,'',location.pathname+location.search);
+});
+addEventListener('hashchange',()=>{if(!openCollection())openFilmLink()});
+if(!openCollection()){drawHero();drawGrid();openFilmLink()}
